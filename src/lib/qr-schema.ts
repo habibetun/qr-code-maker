@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { TranslationDictionary } from "@/lib/i18n";
 
 export const qrTabSchema = z.enum([
   "url",
@@ -36,7 +37,7 @@ export const urlDataSchema = z.object({
   url: z
     .string()
     .trim()
-    .min(1, "Enter a website URL to generate your QR code")
+    .min(1, "urlRequired")
     .refine(
       (val) => {
         const candidate = /^https?:\/\//i.test(val) ? val : `https://${val}`;
@@ -47,7 +48,7 @@ export const urlDataSchema = z.object({
           return false;
         }
       },
-      { message: "Please enter a valid URL (e.g. https://example.com)" }
+      { message: "urlInvalid" }
     ),
 });
 
@@ -55,24 +56,24 @@ export const textDataSchema = z.object({
   text: z
     .string()
     .trim()
-    .min(1, "Enter some text to encode")
-    .max(2000, "Text must be 2000 characters or fewer"),
+    .min(1, "textRequired")
+    .max(2000, "textTooLong"),
 });
 
 export const whatsappDataSchema = z.object({
   phone: z
     .string()
     .trim()
-    .min(6, "Enter a valid phone number with country code")
-    .regex(/^[+\d\s()-]+$/, "Phone number can only contain digits, +, spaces, or dashes"),
-  message: z.string().max(500, "Message must be 500 characters or fewer").default(""),
+    .min(6, "phoneRequired")
+    .regex(/^[+\d\s()-]+$/, "phoneInvalid"),
+  message: z.string().max(500, "messageTooLong").default(""),
 });
 
 export const mediaUrlSchema = z.object({
   url: z
     .string()
     .trim()
-    .min(1, "Paste a public link or upload a file below")
+    .min(1, "mediaUrlRequired")
     .refine(
       (val) => {
         if (val.startsWith("data:")) return true;
@@ -84,27 +85,27 @@ export const mediaUrlSchema = z.object({
           return false;
         }
       },
-      { message: "Please enter a valid public URL" }
+      { message: "mediaUrlInvalid" }
     ),
   title: z.string().max(120).default(""),
 });
 
 export const wifiDataSchema = z.object({
-  ssid: z.string().trim().min(1, "Network name (SSID) is required"),
+  ssid: z.string().trim().min(1, "ssidRequired"),
   password: z.string().default(""),
   encryption: z.enum(["WPA", "WEP", "nopass"]).default("WPA"),
   hidden: z.boolean().default(false),
 });
 
 export const vcardDataSchema = z.object({
-  firstName: z.string().trim().min(1, "First name is required"),
+  firstName: z.string().trim().min(1, "firstNameRequired"),
   lastName: z.string().trim().default(""),
   phone: z.string().trim().default(""),
   email: z
     .string()
     .trim()
     .refine((val) => val === "" || z.string().email().safeParse(val).success, {
-      message: "Enter a valid email address",
+      message: "emailInvalid",
     })
     .default(""),
   company: z.string().trim().default(""),
@@ -136,7 +137,7 @@ export type QrStyle = z.infer<typeof qrStyleSchema>;
 export interface QrPayloadResult {
   valid: boolean;
   payload: string;
-  error?: string;
+  errorKey?: keyof TranslationDictionary["errors"];
 }
 
 function normalizeUrl(raw: string): string {
@@ -171,7 +172,7 @@ export function buildQrPayload(
         return {
           valid: false,
           payload: "",
-          error: parsed.error.issues[0]?.message,
+          errorKey: parsed.error.issues[0]?.message as keyof TranslationDictionary["errors"],
         };
       }
       return { valid: true, payload: normalizeUrl(parsed.data.url) };
@@ -182,7 +183,7 @@ export function buildQrPayload(
         return {
           valid: false,
           payload: "",
-          error: parsed.error.issues[0]?.message,
+          errorKey: parsed.error.issues[0]?.message as keyof TranslationDictionary["errors"],
         };
       }
       return { valid: true, payload: parsed.data.text };
@@ -193,7 +194,7 @@ export function buildQrPayload(
         return {
           valid: false,
           payload: "",
-          error: parsed.error.issues[0]?.message,
+          errorKey: parsed.error.issues[0]?.message as keyof TranslationDictionary["errors"],
         };
       }
       const digits = parsed.data.phone.replace(/\D/g, "");
@@ -210,7 +211,7 @@ export function buildQrPayload(
         return {
           valid: false,
           payload: "",
-          error: parsed.error.issues[0]?.message,
+          errorKey: parsed.error.issues[0]?.message as keyof TranslationDictionary["errors"],
         };
       }
       return { valid: true, payload: normalizeUrl(parsed.data.url) };
@@ -221,7 +222,7 @@ export function buildQrPayload(
         return {
           valid: false,
           payload: "",
-          error: parsed.error.issues[0]?.message,
+          errorKey: parsed.error.issues[0]?.message as keyof TranslationDictionary["errors"],
         };
       }
       const { ssid, password, encryption, hidden } = parsed.data;
@@ -238,7 +239,7 @@ export function buildQrPayload(
         return {
           valid: false,
           payload: "",
-          error: parsed.error.issues[0]?.message,
+          errorKey: parsed.error.issues[0]?.message as keyof TranslationDictionary["errors"],
         };
       }
       const { firstName, lastName, phone, email, company, website } = parsed.data;

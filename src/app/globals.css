@@ -6,7 +6,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -27,29 +27,32 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
 }
 
-:root,
-.dark {
-  --radius: 0.75rem;
-  --background: #060807;
-  --foreground: #f4f6f5;
-  --card: #111312;
-  --card-foreground: #f4f6f5;
-  --popover: #141716;
-  --popover-foreground: #f4f6f5;
-  --primary: #74e8a4;
-  --primary-foreground: #07130c;
-  --secondary: #1b1e1c;
-  --secondary-foreground: #e5eae7;
-  --muted: #171a18;
-  --muted-foreground: #8f9692;
-  --accent: #1d221f;
-  --accent-foreground: #f4f6f5;
-  --destructive: #ef4444;
-  --border: rgba(255, 255, 255, 0.09);
-  --input: rgba(255, 255, 255, 0.12);
-  --ring: rgba(116, 232, 164, 0.45);
+:root {
+  --radius: 0.65rem;
+  --background: #fdfdfe;
+  --foreground: #191a1e;
+  --card: #ffffff;
+  --card-foreground: #191a1e;
+  --popover: #ffffff;
+  --popover-foreground: #191a1e;
+  --primary: #ff458d;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f3f5;
+  --secondary-foreground: #313337;
+  --muted: #f4f5f6;
+  --muted-foreground: #55585f;
+  --accent: #ff458d;
+  --accent-foreground: #ffffff;
+  --destructive: #cb001f;
+  --success: #20a04e;
+  --warning: #ecaa0b;
+  --info: #348dcf;
+  --border: #e3e5e7;
+  --input: #e3e5e7;
+  --ring: #ff458d;
 }
 
 @layer base {
@@ -57,7 +60,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground antialiased selection:bg-[#74e8a4]/25 selection:text-[#74e8a4];
+    @apply bg-background text-foreground antialiased selection:bg-[#ff458d]/15 selection:text-[#ff458d];
   }
 }
 
@@ -67,10 +70,10 @@
     opacity: 0.2;
   }
   15% {
-    opacity: 0.95;
+    opacity: 0.9;
   }
   85% {
-    opacity: 0.95;
+    opacity: 0.9;
   }
   100% {
     transform: translateY(100%);
@@ -79,12 +82,13 @@
 }
 
 @keyframes aura-breathe {
-  0%, 100% {
+  0%,
+  100% {
     transform: scale(1) rotate(0deg);
-    opacity: 0.78;
+    opacity: 0.75;
   }
   50% {
-    transform: scale(1.06) rotate(8deg);
+    transform: scale(1.05) rotate(6deg);
     opacity: 0.95;
   }
 }

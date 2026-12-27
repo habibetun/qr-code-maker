@@ -17,7 +17,7 @@ function DropdownMenuContent({
       <DropdownMenuPrimitive.Content
         sideOffset={sideOffset}
         className={cn(
-          "z-50 min-w-[7rem] overflow-hidden rounded-lg border border-white/10 bg-[#141716] p-1 text-popover-foreground shadow-xl",
+          "z-50 min-w-[7rem] overflow-hidden rounded-[10.4px] border border-[#E3E5E7] bg-white p-1 text-[#191A1E] shadow-md",
           className
         )}
         {...props}
@@ -33,7 +33,7 @@ function DropdownMenuItem({
   return (
     <DropdownMenuPrimitive.Item
       className={cn(
-        "relative flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-white/80 outline-none select-none transition-colors hover:bg-white/10 hover:text-white focus:bg-white/10 focus:text-white",
+        "relative flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-xs font-medium text-[#313337] outline-none select-none transition-colors hover:bg-[#FF458D]/[0.06] hover:text-[#FF458D] focus:bg-[#FF458D]/[0.06] focus:text-[#FF458D]",
         className
       )}
       {...props}

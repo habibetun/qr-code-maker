@@ -19,7 +19,7 @@ function AccordionItem({
     <AccordionPrimitive.Item
       data-slot="accordion-item"
       className={cn(
-        "rounded-lg border border-white/[0.07] bg-white/[0.045] transition-colors data-[state=open]:border-white/15 data-[state=open]:bg-white/[0.06]",
+        "rounded-[10.4px] border border-[#E3E5E7] bg-white transition-colors data-[state=open]:border-[#FF458D]/40 data-[state=open]:bg-[#FF458D]/[0.015]",
         className
       )}
       {...props}
@@ -37,13 +37,13 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "flex flex-1 items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs font-medium text-white/85 transition-all outline-none hover:text-white cursor-pointer [&[data-state=open]>svg]:rotate-180",
+          "flex flex-1 items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs font-semibold text-[#191A1E] transition-all outline-none hover:text-[#FF458D] cursor-pointer [&[data-state=open]>svg]:rotate-180 [&[data-state=open]>svg]:text-[#FF458D]",
           className
         )}
         {...props}
       >
         {children}
-        <ChevronDown className="size-3.5 shrink-0 text-white/60 transition-transform duration-200" />
+        <ChevronDown className="size-3.5 shrink-0 text-[#55585F] transition-transform duration-200" />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );

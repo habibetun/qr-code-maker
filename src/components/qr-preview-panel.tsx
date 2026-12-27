@@ -9,6 +9,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { TRANSLATIONS } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import {
   downloadPngFile,
@@ -28,40 +29,25 @@ interface QrPreviewPanelProps {
   validation: QrPayloadResult;
 }
 
-const LOGO_PRESETS: { id: LogoPreset; label: string }[] = [
-  { id: "none", label: "None" },
-  { id: "scan", label: "Scan" },
-  { id: "link", label: "Link" },
-  { id: "whatsapp", label: "WhatsApp" },
-  { id: "wifi", label: "WiFi" },
+const LOGO_PRESET_IDS: Exclude<LogoPreset, "custom">[] = [
+  "none",
+  "scan",
+  "link",
+  "whatsapp",
+  "wifi",
 ];
 
-const DOT_SHAPES: { id: DotShape; label: string }[] = [
-  { id: "square", label: "Square" },
-  { id: "rounded", label: "Rounded" },
-  { id: "dots", label: "Dots" },
-  { id: "classy", label: "Classy" },
-];
+const DOT_SHAPE_IDS: DotShape[] = ["square", "rounded", "dots", "classy"];
 
-const CORNER_SHAPES: { id: CornerShape; label: string }[] = [
-  { id: "square", label: "Square" },
-  { id: "rounded", label: "Rounded" },
-  { id: "dot", label: "Circle" },
-];
+const CORNER_SHAPE_IDS: CornerShape[] = ["square", "rounded", "dot"];
 
 const FG_SWATCHES = [
-  "#FFFFFF",
-  "#0B0D0C",
-  "#74E8A4",
-  "#38BDF8",
-  "#A78BFA",
-  "#F472B6",
-];
-
-const BG_SWATCHES = [
-  { label: "None", value: "transparent" },
-  { label: "Dark", value: "#111312" },
-  { label: "White", value: "#FFFFFF" },
+  "#191A1E",
+  "#FF458D",
+  "#348DCF",
+  "#20A04E",
+  "#7C3AED",
+  "#CB001F",
 ];
 
 const FORMATS: { id: ExportFormat; label: string }[] = [
@@ -77,6 +63,7 @@ export function QrPreviewPanel({ validation }: QrPreviewPanelProps) {
   );
   const [isSpinning, setIsSpinning] = useState(false);
 
+  const locale = useQrStore((s) => s.locale);
   const activeTab = useQrStore((s) => s.activeTab);
   const logoPreset = useQrStore((s) => s.logoPreset);
   const customLogoDataUrl = useQrStore((s) => s.customLogoDataUrl);
@@ -96,6 +83,14 @@ export function QrPreviewPanel({ validation }: QrPreviewPanelProps) {
   const setBgColor = useQrStore((s) => s.setBgColor);
   const setExportFormat = useQrStore((s) => s.setExportFormat);
   const triggerRegenerate = useQrStore((s) => s.triggerRegenerate);
+
+  const t = TRANSLATIONS[locale];
+
+  const bgSwatches = [
+    { label: t.preview.bgWhite, value: "#FFFFFF" },
+    { label: t.preview.bgNone, value: "transparent" },
+    { label: t.preview.bgSoftPink, value: "#FFF5F9" },
+  ];
 
   const svgMarkup = useMemo(
     () =>
@@ -135,11 +130,14 @@ export function QrPreviewPanel({ validation }: QrPreviewPanelProps) {
     e.target.value = "";
   }
 
-  async function handleDownload() {
+  async function handleDownload(e: React.MouseEvent<HTMLButtonElement>) {
+    // Only allow explicit user-initiated clicks; never auto-download
+    if (!e.isTrusted || !validation.valid || isDownloading) return;
+
     setIsDownloading(true);
     try {
       const exportSvg = generateQrSvg({
-        payload: validation.valid ? validation.payload : "",
+        payload: validation.payload,
         dotShape,
         cornerShape,
         fgColor,
@@ -150,7 +148,7 @@ export function QrPreviewPanel({ validation }: QrPreviewPanelProps) {
         margin: 2,
       });
 
-      const fileName = `quickscan-${activeTab}-qr`;
+      const fileName = `tscoQr-${activeTab}`;
 
       if (exportFormat === "svg") {
         downloadSvgFile(exportSvg, fileName);
@@ -172,18 +170,18 @@ export function QrPreviewPanel({ validation }: QrPreviewPanelProps) {
   }
 
   return (
-    <div className="w-full lg:w-[310px] shrink-0 rounded-xl border border-white/[0.07] bg-[#141715]/95 p-5 flex flex-col justify-between gap-4">
-      {/* QR Preview Card with Scanner Corners & Animated Green Scan Beam */}
+    <div className="w-full lg:w-[316px] shrink-0 rounded-[14.56px] border border-[#E3E5E7]/90 bg-[#F9FAFB] p-5 flex flex-col justify-between gap-4">
+      {/* QR Preview Well with TSCO Hot-Pink Scanner Brackets */}
       <div className="flex flex-col items-center">
         <div
           key={regenerateNonce}
-          className="relative size-44 rounded-2xl border border-white/10 bg-[#1B1E1C] p-3.5 flex items-center justify-center overflow-hidden shadow-inner"
+          className="relative size-44 rounded-[18.72px] border border-[#E3E5E7] bg-white p-3.5 flex items-center justify-center overflow-hidden shadow-xs"
         >
-          {/* Subtle mint-green scanner brackets */}
-          <span className="pointer-events-none absolute top-2.5 left-2.5 size-3 border-t-2 border-l-2 border-[#74e8a4]/70 rounded-tl-sm" />
-          <span className="pointer-events-none absolute top-2.5 right-2.5 size-3 border-t-2 border-r-2 border-[#74e8a4]/70 rounded-tr-sm" />
-          <span className="pointer-events-none absolute bottom-2.5 left-2.5 size-3 border-b-2 border-l-2 border-[#74e8a4]/70 rounded-bl-sm" />
-          <span className="pointer-events-none absolute bottom-2.5 right-2.5 size-3 border-b-2 border-r-2 border-[#74e8a4]/70 rounded-br-sm" />
+          {/* TSCO hot-pink scanner brackets */}
+          <span className="pointer-events-none absolute top-2.5 left-2.5 size-3 border-t-2 border-l-2 border-[#FF458D]/75 rounded-tl-sm" />
+          <span className="pointer-events-none absolute top-2.5 right-2.5 size-3 border-t-2 border-r-2 border-[#FF458D]/75 rounded-tr-sm" />
+          <span className="pointer-events-none absolute bottom-2.5 left-2.5 size-3 border-b-2 border-l-2 border-[#FF458D]/75 rounded-bl-sm" />
+          <span className="pointer-events-none absolute bottom-2.5 right-2.5 size-3 border-b-2 border-r-2 border-[#FF458D]/75 rounded-br-sm" />
 
           {/* Live SVG QR Code */}
           <div
@@ -192,12 +190,12 @@ export function QrPreviewPanel({ validation }: QrPreviewPanelProps) {
             dangerouslySetInnerHTML={{ __html: svgMarkup }}
           />
 
-          {/* Decorative mint scanline overlay (preview only, not exported) */}
+          {/* Decorative hot-pink scanline overlay (preview only, not exported) */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-3 overflow-hidden rounded-lg z-20"
           >
-            <div className="animate-scanline w-full h-14 bg-gradient-to-b from-[#74e8a4]/45 via-[#74e8a4]/15 to-transparent border-t-2 border-[#74e8a4]/90" />
+            <div className="animate-scanline w-full h-14 bg-gradient-to-b from-[#FF458D]/25 via-[#FF458D]/8 to-transparent border-t-2 border-[#FF458D]/80" />
           </div>
         </div>
       </div>
@@ -205,22 +203,22 @@ export function QrPreviewPanel({ validation }: QrPreviewPanelProps) {
       {/* Customization Accordions: Logo, Shape, Color */}
       <Accordion type="single" collapsible className="space-y-2">
         <AccordionItem value="logo">
-          <AccordionTrigger>Logo</AccordionTrigger>
+          <AccordionTrigger>{t.preview.logo}</AccordionTrigger>
           <AccordionContent className="space-y-2.5">
             <div className="flex flex-wrap gap-1.5">
-              {LOGO_PRESETS.map((preset) => (
+              {LOGO_PRESET_IDS.map((id) => (
                 <button
-                  key={preset.id}
+                  key={id}
                   type="button"
-                  onClick={() => setLogoPreset(preset.id)}
+                  onClick={() => setLogoPreset(id)}
                   className={cn(
-                    "px-2.5 py-1 rounded-md text-[11px] border transition-colors cursor-pointer",
-                    logoPreset === preset.id
-                      ? "border-[#74e8a4]/60 bg-[#74e8a4]/15 text-[#74e8a4]"
-                      : "border-white/10 bg-white/[0.03] text-white/65 hover:text-white"
+                    "px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-colors cursor-pointer",
+                    logoPreset === id
+                      ? "border-[#FF458D] bg-[#FF458D]/[0.07] text-[#FF458D]"
+                      : "border-[#E3E5E7] bg-[#F4F5F6]/50 text-[#55585F] hover:text-[#191A1E]"
                   )}
                 >
-                  {preset.label}
+                  {t.preview.logoPresets[id]}
                 </button>
               ))}
             </div>
@@ -238,17 +236,19 @@ export function QrPreviewPanel({ validation }: QrPreviewPanelProps) {
               <button
                 type="button"
                 onClick={() => logoInputRef.current?.click()}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-md border border-dashed border-white/15 bg-white/[0.02] py-1.5 text-[11px] text-white/75 hover:border-[#74e8a4]/50 hover:text-white transition-colors cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-md border border-dashed border-[#E3E5E7] bg-[#F9FAFB] py-1.5 text-[11px] font-semibold text-[#313337] hover:border-[#FF458D]/50 hover:text-[#FF458D] transition-colors cursor-pointer"
               >
-                <Upload className="size-3 text-[#74e8a4]" />
-                {customLogoDataUrl ? "Replace Logo" : "Upload Custom Logo"}
+                <Upload className="size-3 text-[#FF458D]" />
+                {customLogoDataUrl
+                  ? t.preview.replaceLogo
+                  : t.preview.uploadCustomLogo}
               </button>
               {customLogoDataUrl && (
                 <button
                   type="button"
                   aria-label="Clear custom logo"
                   onClick={() => setCustomLogoDataUrl(null)}
-                  className="p-1.5 rounded-md border border-white/10 text-white/60 hover:text-white cursor-pointer"
+                  className="p-1.5 rounded-md border border-[#E3E5E7] text-[#55585F] hover:text-[#CB001F] cursor-pointer"
                 >
                   <X className="size-3" />
                 </button>
@@ -258,45 +258,49 @@ export function QrPreviewPanel({ validation }: QrPreviewPanelProps) {
         </AccordionItem>
 
         <AccordionItem value="shape">
-          <AccordionTrigger>Shape</AccordionTrigger>
+          <AccordionTrigger>{t.preview.shape}</AccordionTrigger>
           <AccordionContent className="space-y-3">
             <div className="space-y-1.5">
-              <span className="text-[11px] text-white/50">Dots Pattern</span>
+              <span className="text-[11px] font-medium text-[#55585F]">
+                {t.preview.dotsPattern}
+              </span>
               <div className="grid grid-cols-2 gap-1.5">
-                {DOT_SHAPES.map((s) => (
+                {DOT_SHAPE_IDS.map((id) => (
                   <button
-                    key={s.id}
+                    key={id}
                     type="button"
-                    onClick={() => setDotShape(s.id)}
+                    onClick={() => setDotShape(id)}
                     className={cn(
-                      "px-2.5 py-1.5 rounded-md text-[11px] border transition-colors cursor-pointer",
-                      dotShape === s.id
-                        ? "border-[#74e8a4]/60 bg-[#74e8a4]/15 text-[#74e8a4]"
-                        : "border-white/10 bg-white/[0.03] text-white/65 hover:text-white"
+                      "px-2.5 py-1.5 rounded-md text-[11px] font-semibold border transition-colors cursor-pointer",
+                      dotShape === id
+                        ? "border-[#FF458D] bg-[#FF458D]/[0.07] text-[#FF458D]"
+                        : "border-[#E3E5E7] bg-[#F4F5F6]/50 text-[#55585F] hover:text-[#191A1E]"
                     )}
                   >
-                    {s.label}
+                    {t.preview.dotShapes[id]}
                   </button>
                 ))}
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <span className="text-[11px] text-white/50">Corner Eyes</span>
+              <span className="text-[11px] font-medium text-[#55585F]">
+                {t.preview.cornerEyes}
+              </span>
               <div className="grid grid-cols-3 gap-1.5">
-                {CORNER_SHAPES.map((c) => (
+                {CORNER_SHAPE_IDS.map((id) => (
                   <button
-                    key={c.id}
+                    key={id}
                     type="button"
-                    onClick={() => setCornerShape(c.id)}
+                    onClick={() => setCornerShape(id)}
                     className={cn(
-                      "px-2 py-1.5 rounded-md text-[11px] border transition-colors cursor-pointer",
-                      cornerShape === c.id
-                        ? "border-[#74e8a4]/60 bg-[#74e8a4]/15 text-[#74e8a4]"
-                        : "border-white/10 bg-white/[0.03] text-white/65 hover:text-white"
+                      "px-2 py-1.5 rounded-md text-[11px] font-semibold border transition-colors cursor-pointer",
+                      cornerShape === id
+                        ? "border-[#FF458D] bg-[#FF458D]/[0.07] text-[#FF458D]"
+                        : "border-[#E3E5E7] bg-[#F4F5F6]/50 text-[#55585F] hover:text-[#191A1E]"
                     )}
                   >
-                    {c.label}
+                    {t.preview.cornerShapes[id]}
                   </button>
                 ))}
               </div>
@@ -305,12 +309,17 @@ export function QrPreviewPanel({ validation }: QrPreviewPanelProps) {
         </AccordionItem>
 
         <AccordionItem value="color">
-          <AccordionTrigger>Color</AccordionTrigger>
+          <AccordionTrigger>{t.preview.color}</AccordionTrigger>
           <AccordionContent className="space-y-3">
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] text-white/50">Foreground</span>
-                <span className="text-[10px] font-mono text-white/45 uppercase">
+                <span className="text-[11px] font-medium text-[#55585F]">
+                  {t.preview.foreground}
+                </span>
+                <span
+                  dir="ltr"
+                  className="text-[10px] font-mono text-[#55585F] uppercase"
+                >
                   {fgColor}
                 </span>
               </div>
@@ -325,12 +334,12 @@ export function QrPreviewPanel({ validation }: QrPreviewPanelProps) {
                     className={cn(
                       "size-6 rounded-full border transition-transform cursor-pointer",
                       fgColor.toLowerCase() === hex.toLowerCase()
-                        ? "border-[#74e8a4] scale-110 ring-2 ring-[#74e8a4]/40"
-                        : "border-white/20 hover:scale-105"
+                        ? "border-[#FF458D] scale-110 ring-2 ring-[#FF458D]/30"
+                        : "border-[#E3E5E7] hover:scale-105"
                     )}
                   />
                 ))}
-                <label className="relative size-6 rounded-full border border-white/25 overflow-hidden cursor-pointer flex items-center justify-center bg-gradient-to-tr from-[#74e8a4] via-sky-400 to-fuchsia-400">
+                <label className="relative size-6 rounded-full border border-[#E3E5E7] overflow-hidden cursor-pointer flex items-center justify-center bg-gradient-to-tr from-[#FF458D] via-sky-400 to-amber-300">
                   <input
                     id="qr-fg-color"
                     name="fgColor"
@@ -345,18 +354,20 @@ export function QrPreviewPanel({ validation }: QrPreviewPanelProps) {
             </div>
 
             <div className="space-y-1.5">
-              <span className="text-[11px] text-white/50">Background</span>
+              <span className="text-[11px] font-medium text-[#55585F]">
+                {t.preview.background}
+              </span>
               <div className="grid grid-cols-3 gap-1.5">
-                {BG_SWATCHES.map((swatch) => (
+                {bgSwatches.map((swatch) => (
                   <button
                     key={swatch.value}
                     type="button"
                     onClick={() => setBgColor(swatch.value)}
                     className={cn(
-                      "px-2 py-1.5 rounded-md text-[11px] border transition-colors cursor-pointer",
+                      "px-2 py-1.5 rounded-md text-[11px] font-semibold border transition-colors cursor-pointer",
                       bgColor === swatch.value
-                        ? "border-[#74e8a4]/60 bg-[#74e8a4]/15 text-[#74e8a4]"
-                        : "border-white/10 bg-white/[0.03] text-white/65 hover:text-white"
+                        ? "border-[#FF458D] bg-[#FF458D]/[0.07] text-[#FF458D]"
+                        : "border-[#E3E5E7] bg-[#F4F5F6]/50 text-[#55585F] hover:text-[#191A1E]"
                     )}
                   >
                     {swatch.label}
@@ -373,7 +384,8 @@ export function QrPreviewPanel({ validation }: QrPreviewPanelProps) {
         <div
           role="group"
           aria-label="Export format"
-          className="inline-grid grid-cols-2 rounded-lg border border-white/[0.08] bg-white/[0.025] p-0.5 w-44"
+          dir="ltr"
+          className="inline-grid grid-cols-2 rounded-[10.4px] border border-[#E3E5E7] bg-[#F4F5F6] p-0.5 w-44"
         >
           {FORMATS.map((fmt) => {
             const active = exportFormat === fmt.id;
@@ -383,10 +395,10 @@ export function QrPreviewPanel({ validation }: QrPreviewPanelProps) {
                 type="button"
                 onClick={() => setExportFormat(fmt.id)}
                 className={cn(
-                  "py-1.5 text-[11px] font-semibold tracking-wide rounded-md transition-all cursor-pointer",
+                  "py-1.5 text-[11px] font-bold tracking-wide rounded-[8px] transition-all cursor-pointer",
                   active
-                    ? "bg-white/[0.12] text-white shadow-xs"
-                    : "text-white/45 hover:text-white/80"
+                    ? "bg-white text-[#FF458D] shadow-2xs ring-1 ring-[#E3E5E7]/70"
+                    : "text-[#55585F] hover:text-[#191A1E]"
                 )}
               >
                 {fmt.label}
@@ -396,40 +408,40 @@ export function QrPreviewPanel({ validation }: QrPreviewPanelProps) {
         </div>
       </div>
 
-      {/* Action Buttons: Download QR & Regenerate */}
+      {/* Action Buttons: Download QR (only enabled when valid input exists) & Regenerate */}
       <div className="grid grid-cols-2 gap-2.5 pt-1">
         <Button
           type="button"
           onClick={handleDownload}
-          disabled={isDownloading}
-          className="h-10 rounded-full bg-[#74e8a4] hover:bg-[#60df95] text-[#07130c] font-semibold text-xs shadow-[0_0_24px_-4px_rgba(116,232,164,0.5)]"
+          disabled={!validation.valid || isDownloading}
+          className="h-11 rounded-[10.4px] bg-[#FF458D] hover:bg-[#FF458D]/85 text-white font-bold text-xs shadow-sm"
         >
           {downloadedFormat ? (
             <>
               <Check className="size-3.5" />
-              Saved {downloadedFormat.toUpperCase()}
+              {t.preview.saved} ({downloadedFormat.toUpperCase()})
             </>
           ) : (
             <>
               <Download className="size-3.5" />
-              Download QR
+              {t.preview.downloadQr}
             </>
           )}
         </Button>
 
         <Button
           type="button"
-          variant="outline"
+          variant="secondary"
           onClick={handleRegenerate}
-          className="h-10 rounded-full border-[#74e8a4]/35 hover:border-[#74e8a4]/70 hover:bg-[#74e8a4]/10 text-white/90 text-xs font-medium"
+          className="h-11 rounded-[10.4px] border border-[#E3E5E7] bg-white hover:bg-[#F4F5F6] text-[#313337] text-xs font-semibold"
         >
           <RefreshCw
             className={cn(
-              "size-3.5 transition-transform duration-500",
+              "size-3.5 text-[#FF458D] transition-transform duration-500",
               isSpinning && "rotate-180"
             )}
           />
-          Regenerate
+          {t.preview.regenerate}
         </Button>
       </div>
     </div>

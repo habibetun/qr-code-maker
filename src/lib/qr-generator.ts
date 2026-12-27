@@ -13,7 +13,7 @@ export interface QrRenderOptions {
   margin?: number;
 }
 
-const DEFAULT_PREVIEW_PAYLOAD = "https://quickscan.app";
+const DEFAULT_PREVIEW_PAYLOAD = "https://b2g.tsco.ir";
 
 function isFinderModule(row: number, col: number, count: number): boolean {
   const topLeft = row < 7 && col < 7;
@@ -60,8 +60,8 @@ function renderPresetLogo(
   fgColor: string,
   bgColor: string
 ): string {
-  const badgeBg = bgColor === "transparent" ? "#111312" : bgColor;
-  const accent = "#74E8A4";
+  const badgeBg = bgColor === "transparent" ? "#FFFFFF" : bgColor;
+  const accent = "#FF458D";
   const r = badgeSize / 2;
   const iconScale = (badgeSize * 0.56) / 24;
   const tx = cx - 12 * iconScale;
@@ -200,7 +200,7 @@ export function generateQrSvg(options: QrRenderOptions): string {
     const badgeSize = logoModules * unit * 0.92;
 
     if (logoPreset === "custom" && customLogoDataUrl) {
-      const badgeBg = bgColor === "transparent" ? "#111312" : bgColor;
+      const badgeBg = bgColor === "transparent" ? "#FFFFFF" : bgColor;
       const r = badgeSize / 2;
       const imgPad = badgeSize * 0.12;
       const imgSize = badgeSize - imgPad * 2;

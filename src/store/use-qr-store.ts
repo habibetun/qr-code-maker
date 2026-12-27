@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import type { Locale } from "@/lib/i18n";
 import type {
   CornerShape,
   DotShape,
@@ -20,6 +21,7 @@ export interface UploadedFileInfo {
 }
 
 interface QrState {
+  locale: Locale;
   activeTab: QrTab;
   url: UrlData;
   text: TextData;
@@ -44,6 +46,7 @@ interface QrState {
   regenerateNonce: number;
 
   // Actions
+  setLocale: (locale: Locale) => void;
   setActiveTab: (tab: QrTab) => void;
   setUrl: (patch: Partial<UrlData>) => void;
   setText: (patch: Partial<TextData>) => void;
@@ -65,6 +68,7 @@ interface QrState {
 }
 
 export const useQrStore = create<QrState>((set) => ({
+  locale: "en",
   activeTab: "url",
   url: { url: "" },
   text: { text: "" },
@@ -88,12 +92,13 @@ export const useQrStore = create<QrState>((set) => ({
   customLogoDataUrl: null,
   dotShape: "rounded",
   cornerShape: "rounded",
-  fgColor: "#FFFFFF",
-  bgColor: "transparent",
+  fgColor: "#191A1E",
+  bgColor: "#FFFFFF",
   exportFormat: "png",
   exportSize: 1024,
   regenerateNonce: 0,
 
+  setLocale: (locale) => set({ locale }),
   setActiveTab: (activeTab) => set({ activeTab }),
   setUrl: (patch) => set((state) => ({ url: { ...state.url, ...patch } })),
   setText: (patch) => set((state) => ({ text: { ...state.text, ...patch } })),
