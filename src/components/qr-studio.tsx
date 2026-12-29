@@ -44,7 +44,7 @@ export function QrStudio() {
         className="pointer-events-none absolute -inset-x-6 -inset-y-4 rounded-[36px] bg-[radial-gradient(ellipse_at_center,rgba(255,69,141,0.08)_0%,rgba(255,69,141,0.02)_50%,transparent_75%)] blur-2xl"
       />
 
-      <div className="relative overflow-hidden rounded-[18.72px] border border-[#E3E5E7] bg-white p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row gap-4 lg:gap-5">
+      <div className="relative overflow-hidden rounded-2xl border border-[#E3E5E7] bg-white p-4 md:p-6 shadow-sm flex flex-col lg:flex-row gap-4 lg:gap-6">
         <QrTypeSidebar />
         <QrInputPanel validation={validation} />
         <QrPreviewPanel validation={validation} />
