@@ -105,6 +105,165 @@ export interface TranslationDictionary {
     firstNameRequired: string;
     emailInvalid: string;
   };
+  login: {
+    badge: string;
+    titleSuffix: string;
+    subtitleBefore: string;
+    subtitleAnd: string;
+    subtitleAfter: string;
+    usernameLabel: string;
+    passwordLabel: string;
+    passwordPlaceholder: string;
+    showPassword: string;
+    hidePassword: string;
+    submit: string;
+    submitting: string;
+    footerBefore: string;
+    footerAfter: string;
+    failedGeneric: string;
+    networkError: string;
+  };
+  nav: {
+    dynamicBoxQrs: string;
+    qrStudio: string;
+    accounts: string;
+    signOut: string;
+    roleAdmin: string;
+    roleDepartment: string;
+    dynamicBadge: string;
+    dynamicTitleHighlight: string;
+    dynamicTitleRest: string;
+    dynamicSubtitle: string;
+    accountsBadge: string;
+    accountsTitleHighlight: string;
+    accountsTitleRest: string;
+    accountsSubtitle: string;
+    studioBannerPrefix: string;
+    studioBannerMiddle: string;
+    detach: string;
+  };
+  manager: {
+    kpiManaged: string;
+    kpiLocked: string;
+    kpiScans: string;
+    searchLabel: string;
+    searchPlaceholder: string;
+    allDepartments: string;
+    refresh: string;
+    newBoxQr: string;
+    tableCaption: string;
+    colProduct: string;
+    colPermanentLink: string;
+    colDestination: string;
+    colStatus: string;
+    colScans: string;
+    colActions: string;
+    emptyBefore: string;
+    emptyAfter: string;
+    batchLabel: string;
+    updatesSingular: string;
+    updatesPlural: string;
+    statusPrinted: string;
+    statusDraft: string;
+    statusPaused: string;
+    editUrl: string;
+    openStudioTitle: string;
+    downloadSvgTitle: string;
+    lockPrintedTitle: string;
+    unlockPrintedTitle: string;
+    pauseTitle: string;
+    resumeTitle: string;
+    deleteDraftTitle: string;
+    copyTitle: string;
+    testRedirectTitle: string;
+    dismiss: string;
+    closeDialog: string;
+    cancel: string;
+    createTitle: string;
+    productNameLabel: string;
+    productNamePlaceholder: string;
+    skuLabel: string;
+    targetUrlCreateLabel: string;
+    customSlugLabel: string;
+    customSlugPlaceholder: string;
+    customSlugHint: string;
+    printBatchLabel: string;
+    fallbackUrlLabel: string;
+    deptOwnerLabel: string;
+    createSubmit: string;
+    creating: string;
+    createErrorFallback: string;
+    editTitle: string;
+    permanentBoxLinkPrefix: string;
+    liveDestinationLabel: string;
+    batchShortLabel: string;
+    changeReasonLabel: string;
+    changeReasonPlaceholder: string;
+    historyHeading: string;
+    fromLabel: string;
+    toLabel: string;
+    byLabel: string;
+    restoreBtn: string;
+    restoreTitle: string;
+    rollbackNotePrefix: string;
+    saveLiveRedirect: string;
+    saving: string;
+    editErrorFallback: string;
+    lockDialogTitle: string;
+    lockDialogBefore: string;
+    lockDialogStrong: string;
+    lockDialogAfter: string;
+    lockConfirmBtn: string;
+    unlockDialogTitle: string;
+    unlockDialogBefore: string;
+    unlockDialogStrong: string;
+    unlockDialogAfter: string;
+    unlockConfirmBtn: string;
+    msgExportedSvg: string;
+    msgCreated: string;
+    msgUpdated: string;
+    msgLocked: string;
+    msgUnlocked: string;
+    msgPaused: string;
+    msgResumed: string;
+    msgDeleted: string;
+  };
+  accounts: {
+    createHeading: string;
+    createSubtitle: string;
+    usernameLabel: string;
+    displayNameLabel: string;
+    displayNamePlaceholder: string;
+    deptTagLabel: string;
+    deptTagPlaceholder: string;
+    initialPasswordLabel: string;
+    minCharsPlaceholder: string;
+    accessLevelLegend: string;
+    roleDeptOption: string;
+    roleAdminOption: string;
+    createBtn: string;
+    creatingBtn: string;
+    createErrorFallback: string;
+    listHeading: string;
+    colAccount: string;
+    colRole: string;
+    colBoxQrs: string;
+    colStatus: string;
+    colActions: string;
+    statusActive: string;
+    statusDisabled: string;
+    resetBtn: string;
+    disableBtn: string;
+    enableBtn: string;
+    resetDialogTitle: string;
+    newPasswordLabel: string;
+    updatePasswordBtn: string;
+    resetErrorFallback: string;
+    msgCreated: string;
+    msgDisabled: string;
+    msgEnabled: string;
+    msgPasswordReset: string;
+  };
 }
 
 export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
@@ -215,6 +374,170 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       firstNameRequired: "First name is required",
       emailInvalid: "Enter a valid email address",
     },
+    login: {
+      badge: "Department Access Required",
+      titleSuffix: " Manager",
+      subtitleBefore: "Sign in with your authorized department account (e.g. ",
+      subtitleAnd: " or ",
+      subtitleAfter: ") to create and manage product box QR codes.",
+      usernameLabel: "Department Username",
+      passwordLabel: "Password",
+      passwordPlaceholder: "Enter your password",
+      showPassword: "Show password",
+      hidePassword: "Hide password",
+      submit: "Sign in to QR Manager",
+      submitting: "Signing in...",
+      footerBefore: "Customer QR scans at ",
+      footerAfter: " remain public and never require sign-in.",
+      failedGeneric: "Sign in failed. Please check your credentials.",
+      networkError: "Network error while signing in. Please try again.",
+    },
+    nav: {
+      dynamicBoxQrs: "Dynamic Box QRs",
+      qrStudio: "QR Studio",
+      accounts: "Accounts",
+      signOut: "Sign out",
+      roleAdmin: "Admin",
+      roleDepartment: "Dept",
+      dynamicBadge: "SQLite Dynamic Packaging Redirects",
+      dynamicTitleHighlight: "Dynamic Box QR",
+      dynamicTitleRest: " Redirect Manager",
+      dynamicSubtitle:
+        "Print permanent /q/<code> links on product color boxes and update their live destination URL anytime with HTTP 302 redirects and full audit history.",
+      accountsBadge: "Department Access Control",
+      accountsTitleHighlight: "Department",
+      accountsTitleRest: " Accounts & Permissions",
+      accountsSubtitle:
+        "Create, disable, or reset department accounts such as dp-marketing and dp-b2b.",
+      studioBannerPrefix: "Designing Print QR for",
+      studioBannerMiddle: "— encoding permanent redirect",
+      detach: "Detach",
+    },
+    manager: {
+      kpiManaged: "Managed Box QRs",
+      kpiLocked: "Printed & Locked Slugs",
+      kpiScans: "Total Customer Scans",
+      searchLabel: "Search QR codes by product, SKU, slug, or URL",
+      searchPlaceholder: "Search product, SKU, batch, /q/slug, or URL...",
+      allDepartments: "All Departments",
+      refresh: "Refresh",
+      newBoxQr: "New Dynamic Box QR",
+      tableCaption: "Managed Dynamic Product Box QR Codes",
+      colProduct: "Product / SKU",
+      colPermanentLink: "Permanent Box Link",
+      colDestination: "Current Destination",
+      colStatus: "Status",
+      colScans: "Scans",
+      colActions: "Actions",
+      emptyBefore: "No dynamic Box QRs yet for your department. Click ",
+      emptyAfter: " to create a permanent redirect link for product packaging.",
+      batchLabel: "Batch",
+      updatesSingular: "redirect update",
+      updatesPlural: "redirect updates",
+      statusPrinted: "Printed (Locked)",
+      statusDraft: "Draft",
+      statusPaused: "Paused → Fallback",
+      editUrl: "Edit URL",
+      openStudioTitle: "Customize & download in QR Studio",
+      downloadSvgTitle: "Quick download print-ready SVG (4-module quiet zone)",
+      lockPrintedTitle: "Mark as Printed (Lock Slug Forever)",
+      unlockPrintedTitle: "Unlock QR (Allow Slug Edit or Delete)",
+      pauseTitle: "Pause redirect",
+      resumeTitle: "Resume redirect",
+      deleteDraftTitle: "Delete draft QR",
+      copyTitle: "Copy",
+      testRedirectTitle: "Test live 302 redirect",
+      dismiss: "Dismiss notification",
+      closeDialog: "Close dialog",
+      cancel: "Cancel",
+      createTitle: "New Dynamic Product Box QR",
+      productNameLabel: "Product Name",
+      productNamePlaceholder: "TSCO TH 5365 Headset",
+      skuLabel: "SKU / Model Code",
+      targetUrlCreateLabel: "Destination URL (editable anytime later)",
+      customSlugLabel: "Custom Short Code (optional)",
+      customSlugPlaceholder: "Auto (e.g. k7m9p2)",
+      customSlugHint: "Shorter code = cleaner print on small boxes.",
+      printBatchLabel: "Print Batch",
+      fallbackUrlLabel: "Fallback URL (if paused)",
+      deptOwnerLabel: "Department Owner",
+      createSubmit: "Create Dynamic QR",
+      creating: "Creating...",
+      createErrorFallback: "Could not create QR code.",
+      editTitle: "Update Destination URL",
+      permanentBoxLinkPrefix: "Permanent box link:",
+      liveDestinationLabel: "Live Destination URL",
+      batchShortLabel: "Batch",
+      changeReasonLabel: "Change Reason (Audit Log)",
+      changeReasonPlaceholder: "e.g. Updated to new 2027 product page",
+      historyHeading: "Redirect History",
+      fromLabel: "From:",
+      toLabel: "To:",
+      byLabel: "by",
+      restoreBtn: "Restore",
+      restoreTitle: "Restore this previous URL into input",
+      rollbackNotePrefix: "Rollback to previous URL",
+      saveLiveRedirect: "Save Live Redirect",
+      saving: "Saving...",
+      editErrorFallback: "Failed to update QR destination.",
+      lockDialogTitle: "Mark as Printed & Lock Slug?",
+      lockDialogBefore: "Once locked, ",
+      lockDialogStrong: "can never be deleted or renamed",
+      lockDialogAfter:
+        ", protecting physical product boxes in circulation. You can still change its destination URL anytime.",
+      lockConfirmBtn: "Lock as Printed",
+      unlockDialogTitle: "Unlock Printed QR Code?",
+      unlockDialogBefore: "Unlocking ",
+      unlockDialogStrong: "allows renaming or deleting its permanent slug",
+      unlockDialogAfter:
+        ". Only unlock if boxes have not been printed yet—otherwise changing or deleting the slug will break printed boxes.",
+      unlockConfirmBtn: "Unlock QR",
+      msgExportedSvg: "Exported print-ready vector SVG for /q/{slug} (4-module quiet zone).",
+      msgCreated: "Created dynamic Box QR /q/{slug}.",
+      msgUpdated: "Updated /q/{slug} destination live — no box reprint needed.",
+      msgLocked: "Locked /q/{slug} as Printed. Its slug is now permanent.",
+      msgUnlocked: "Unlocked /q/{slug}. You can now edit its slug or delete it.",
+      msgPaused: "Paused /q/{slug} (scans now route to fallback URL).",
+      msgResumed: "Reactivated /q/{slug}.",
+      msgDeleted: "Deleted draft QR /q/{slug}.",
+    },
+    accounts: {
+      createHeading: "Create Department Account",
+      createSubtitle:
+        "Only accounts listed here can access QR generation and manage their department's box QR codes.",
+      usernameLabel: "Username",
+      displayNameLabel: "Display Name",
+      displayNamePlaceholder: "Packaging & Print Team",
+      deptTagLabel: "Department Tag",
+      deptTagPlaceholder: "Defaults to username (e.g. dp-packaging)",
+      initialPasswordLabel: "Initial Password",
+      minCharsPlaceholder: "Min 6 characters",
+      accessLevelLegend: "Access Level",
+      roleDeptOption: "Department (Own QRs)",
+      roleAdminOption: "Admin (All + Accounts)",
+      createBtn: "Create Account",
+      creatingBtn: "Creating...",
+      createErrorFallback: "Could not create account.",
+      listHeading: "Authorized Department Accounts",
+      colAccount: "Account",
+      colRole: "Role",
+      colBoxQrs: "Box QRs",
+      colStatus: "Status",
+      colActions: "Actions",
+      statusActive: "Active",
+      statusDisabled: "Disabled",
+      resetBtn: "Reset",
+      disableBtn: "Disable",
+      enableBtn: "Enable",
+      resetDialogTitle: "Reset Password for",
+      newPasswordLabel: "New Password",
+      updatePasswordBtn: "Update Password",
+      resetErrorFallback: "Failed to reset password.",
+      msgCreated: 'Created account "{username}".',
+      msgDisabled: 'Disabled account "{username}" and revoked active sessions.',
+      msgEnabled: 'Re-enabled account "{username}".',
+      msgPasswordReset: 'Reset password for "{username}" and signed out old sessions.',
+    },
   },
   fa: {
     dir: "rtl",
@@ -322,6 +645,170 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       ssidRequired: "نام شبکه وای‌فای (SSID) الزامی است",
       firstNameRequired: "وارد کردن نام الزامی است",
       emailInvalid: "لطفاً یک ایمیل معتبر وارد کنید",
+    },
+    login: {
+      badge: "ورود ویژه واحدهای مجاز",
+      titleSuffix: " — پنل مدیریت",
+      subtitleBefore: "با حساب کاربری واحد خود (مانند ",
+      subtitleAnd: " یا ",
+      subtitleAfter: ") وارد شوید تا کدهای QR جعبه‌های محصول را ایجاد و مدیریت کنید.",
+      usernameLabel: "نام کاربری واحد",
+      passwordLabel: "رمز عبور",
+      passwordPlaceholder: "رمز عبور خود را وارد کنید",
+      showPassword: "نمایش رمز عبور",
+      hidePassword: "مخفی کردن رمز عبور",
+      submit: "ورود به پنل مدیریت QR",
+      submitting: "در حال ورود...",
+      footerBefore: "اسکن کدهای QR توسط مشتریان در مسیر ",
+      footerAfter: " عمومی است و نیازی به ورود ندارد.",
+      failedGeneric: "ورود ناموفق بود. لطفاً نام کاربری و رمز عبور را بررسی کنید.",
+      networkError: "خطای شبکه هنگام ورود. لطفاً دوباره تلاش کنید.",
+    },
+    nav: {
+      dynamicBoxQrs: "کدهای QR پویا (جعبه‌ها)",
+      qrStudio: "استودیو طراحی QR",
+      accounts: "حساب‌های کاربری",
+      signOut: "خروج",
+      roleAdmin: "مدیر کل",
+      roleDepartment: "واحد",
+      dynamicBadge: "مدیریت لینک‌های پویا با SQLite ویژه چاپ روی جعبه",
+      dynamicTitleHighlight: "مدیریت کدهای QR پویا",
+      dynamicTitleRest: " ویژه بسته‌بندی محصول",
+      dynamicSubtitle:
+        "لینک دائمی /q/<code> را روی جعبه رنگی محصول چاپ کنید و هر زمان لینک مقصد را با ریدایرکت HTTP 302 و تاریخچه کامل بدون نیاز به چاپ مجدد تغییر دهید.",
+      accountsBadge: "کنترل دسترسی واحدها",
+      accountsTitleHighlight: "حساب‌های کاربری",
+      accountsTitleRest: " و سطح دسترسی واحدها",
+      accountsSubtitle:
+        "ایجاد، غیرفعال‌سازی یا بازنشانی رمز عبور حساب‌های واحدها مانند dp-marketing و dp-b2b.",
+      studioBannerPrefix: "طراحی کد QR چاپی برای",
+      studioBannerMiddle: "— با لینک دائمی",
+      detach: "جدا کردن",
+    },
+    manager: {
+      kpiManaged: "تعداد کدهای QR جعبه",
+      kpiLocked: "کدهای چاپ‌شده و قفل‌شده",
+      kpiScans: "مجموع اسکن مشتریان",
+      searchLabel: "جستجو بر اساس نام محصول، کد کالا، اسلاگ یا لینک",
+      searchPlaceholder: "جستجوی محصول، کد کالا (SKU)، سری چاپ، کد کوتاه یا لینک...",
+      allDepartments: "همه واحدها",
+      refresh: "بروزرسانی",
+      newBoxQr: "ساخت کد QR پویا جدید",
+      tableCaption: "فهرست کدهای QR پویای جعبه‌های محصول",
+      colProduct: "محصول / کد کالا",
+      colPermanentLink: "لینک دائمی روی جعبه",
+      colDestination: "لینک مقصد فعلی",
+      colStatus: "وضعیت",
+      colScans: "تعداد اسکن",
+      colActions: "عملیات",
+      emptyBefore: "هنوز کد QR پویایی برای واحد شما ثبت نشده است. روی ",
+      emptyAfter: " کلیک کنید تا یک لینک دائمی برای چاپ روی جعبه بسازید.",
+      batchLabel: "سری چاپ",
+      updatesSingular: "تغییر لینک مقصد",
+      updatesPlural: "تغییر لینک مقصد",
+      statusPrinted: "چاپ‌شده (قفل)",
+      statusDraft: "پیش‌نویس",
+      statusPaused: "متوقف ← لینک جایگزین",
+      editUrl: "ویرایش لینک",
+      openStudioTitle: "شخصی‌سازی و دانلود در استودیو QR",
+      downloadSvgTitle: "دانلود سریع فایل وکتور چاپی SVG (با حاشیه استاندارد ۴ ماژول)",
+      lockPrintedTitle: "علامت‌گذاری به‌عنوان چاپ‌شده (قفل دائمی کد کوتاه)",
+      unlockPrintedTitle: "باز کردن قفل (اجازه ویرایش کد کوتاه یا حذف)",
+      pauseTitle: "توقف موقت ریدایرکت",
+      resumeTitle: "فعال‌سازی مجدد ریدایرکت",
+      deleteDraftTitle: "حذف پیش‌نویس",
+      copyTitle: "کپی",
+      testRedirectTitle: "تست ریدایرکت زنده ۳۰۲",
+      dismiss: "بستن پیام",
+      closeDialog: "بستن پنجره",
+      cancel: "انصراف",
+      createTitle: "ساخت کد QR پویای جدید برای جعبه محصول",
+      productNameLabel: "نام محصول",
+      productNamePlaceholder: "هدست تسکو مدل TH 5365",
+      skuLabel: "کد کالا / مدل (SKU)",
+      targetUrlCreateLabel: "لینک مقصد فعلی (در آینده هر زمان قابل تغییر است)",
+      customSlugLabel: "کد کوتاه دلخواه (اختیاری)",
+      customSlugPlaceholder: "خودکار (مثلاً k7m9p2)",
+      customSlugHint: "کد کوتاه‌تر = چاپ خواناتر روی جعبه‌های کوچک.",
+      printBatchLabel: "سری چاپ / بچ",
+      fallbackUrlLabel: "لینک جایگزین (در صورت توقف)",
+      deptOwnerLabel: "واحد مالک",
+      createSubmit: "ایجاد کد QR پویا",
+      creating: "در حال ایجاد...",
+      createErrorFallback: "امکان ایجاد کد QR وجود نداشت.",
+      editTitle: "بروزرسانی لینک مقصد",
+      permanentBoxLinkPrefix: "لینک دائمی چاپ‌شده روی جعبه:",
+      liveDestinationLabel: "لینک مقصد زنده",
+      batchShortLabel: "سری چاپ",
+      changeReasonLabel: "علت تغییر (ثبت در تاریخچه)",
+      changeReasonPlaceholder: "مثلاً انتقال به صفحه جدید محصول",
+      historyHeading: "تاریخچه تغییرات لینک",
+      fromLabel: "از:",
+      toLabel: "به:",
+      byLabel: "توسط",
+      restoreBtn: "بازگردانی",
+      restoreTitle: "قرار دادن این لینک قبلی در فیلد مقصد",
+      rollbackNotePrefix: "بازگردانی به لینک قبلی",
+      saveLiveRedirect: "ذخیره لینک جدید",
+      saving: "در حال ذخیره...",
+      editErrorFallback: "بروزرسانی لینک مقصد ناموفق بود.",
+      lockDialogTitle: "ثبت به‌عنوان چاپ‌شده و قفل کد کوتاه؟",
+      lockDialogBefore: "پس از قفل شدن، مسیر ",
+      lockDialogStrong: "هرگز قابل حذف یا تغییر نام نخواهد بود",
+      lockDialogAfter:
+        " تا جعبه‌های چاپ‌شده در بازار دچار خطا نشوند. همچنان هر زمان می‌توانید لینک مقصد را تغییر دهید.",
+      lockConfirmBtn: "قفل به‌عنوان چاپ‌شده",
+      unlockDialogTitle: "باز کردن قفل کد QR چاپ‌شده؟",
+      unlockDialogBefore: "با باز کردن قفل مسیر ",
+      unlockDialogStrong: "امکان تغییر یا حذف کد کوتاه دائمی فعال می‌شود",
+      unlockDialogAfter:
+        ". تنها در صورتی قفل را باز کنید که جعبه‌ها هنوز چاپ نشده‌اند؛ در غیر این صورت تغییر یا حذف کد باعث از کار افتادن جعبه‌های چاپ‌شده می‌شود.",
+      unlockConfirmBtn: "باز کردن قفل",
+      msgExportedSvg: "فایل وکتور چاپی SVG برای /q/{slug} دانلود شد (حاشیه استاندارد ۴ ماژول).",
+      msgCreated: "کد QR پویا با مسیر /q/{slug} ایجاد شد.",
+      msgUpdated: "لینک مقصد /q/{slug} به‌صورت آنی بروزرسانی شد (بدون نیاز به چاپ مجدد جعبه).",
+      msgLocked: "کد /q/{slug} به‌عنوان چاپ‌شده قفل شد و مسیر آن دائمی است.",
+      msgUnlocked: "قفل /q/{slug} باز شد. اکنون می‌توانید کد کوتاه را ویرایش یا حذف کنید.",
+      msgPaused: "کد /q/{slug} موقتاً متوقف شد (اسکن‌ها به لینک جایگزین هدایت می‌شوند).",
+      msgResumed: "کد /q/{slug} دوباره فعال شد.",
+      msgDeleted: "پیش‌نویس /q/{slug} حذف شد.",
+    },
+    accounts: {
+      createHeading: "ایجاد حساب کاربری واحد جدید",
+      createSubtitle:
+        "فقط حساب‌های تعریف‌شده در اینجا به تولید کد QR و مدیریت کدهای واحد خود دسترسی دارند.",
+      usernameLabel: "نام کاربری",
+      displayNameLabel: "نام نمایشی",
+      displayNamePlaceholder: "واحد بسته‌بندی و چاپ",
+      deptTagLabel: "شناسه واحد (Department)",
+      deptTagPlaceholder: "پیش‌فرض برابر نام کاربری (مثلاً dp-packaging)",
+      initialPasswordLabel: "رمز عبور اولیه",
+      minCharsPlaceholder: "حداقل ۶ کاراکتر",
+      accessLevelLegend: "سطح دسترسی",
+      roleDeptOption: "واحد (فقط کدهای واحد خود)",
+      roleAdminOption: "مدیر کل (همه واحدها + حساب‌ها)",
+      createBtn: "ایجاد حساب کاربری",
+      creatingBtn: "در حال ایجاد...",
+      createErrorFallback: "ایجاد حساب کاربری ناموفق بود.",
+      listHeading: "حساب‌های کاربری مجاز واحدها",
+      colAccount: "حساب کاربری",
+      colRole: "نقش",
+      colBoxQrs: "تعداد QR",
+      colStatus: "وضعیت",
+      colActions: "عملیات",
+      statusActive: "فعال",
+      statusDisabled: "غیرفعال",
+      resetBtn: "تغییر رمز",
+      disableBtn: "غیرفعال",
+      enableBtn: "فعال‌سازی",
+      resetDialogTitle: "تغییر رمز عبور برای",
+      newPasswordLabel: "رمز عبور جدید",
+      updatePasswordBtn: "ذخیره رمز جدید",
+      resetErrorFallback: "تغییر رمز عبور ناموفق بود.",
+      msgCreated: 'حساب کاربری «{username}» ایجاد شد.',
+      msgDisabled: 'حساب «{username}» غیرفعال شد و نشست‌های فعال آن بسته شدند.',
+      msgEnabled: 'حساب «{username}» دوباره فعال شد.',
+      msgPasswordReset: 'رمز عبور «{username}» تغییر یافت و نشست‌های قبلی بسته شدند.',
     },
   },
 };

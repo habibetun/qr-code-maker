@@ -1,25 +1,18 @@
 import type { Metadata } from "next";
-import { Inter, Vazirmatn } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  variable: "--font-inter",
+const yekanBakh = localFont({
+  src: "../assets/fonts/yekan-bakh/YekanBakhFaNum.woff2",
+  variable: "--font-yekan-bakh",
   display: "swap",
-});
-
-const vazirmatn = Vazirmatn({
-  subsets: ["arabic"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  variable: "--font-vazirmatn",
-  display: "swap",
+  weight: "100 900",
 });
 
 export const metadata: Metadata = {
   title: "tscoQr — TSCO QR Code Generator",
   description:
-    "Design, customize, and export crisp SVG and PNG QR codes for URLs, WiFi, WhatsApp, vCards, and more with tscoQr code generator.",
+    "Design, customize, and export crisp SVG and PNG QR codes for URLs, WiFi, WhatsApp, vCards, and dynamic product packaging redirects with tscoQr.",
 };
 
 export default function RootLayout({
@@ -28,7 +21,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" dir="ltr" className={`${inter.variable} ${vazirmatn.variable}`}>
+    <html lang="en" dir="ltr" className={yekanBakh.variable}>
       <body className="min-h-screen font-sans bg-[#FDFDFE] text-[#191A1E] overflow-x-hidden">
         {children}
       </body>

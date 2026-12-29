@@ -1,5 +1,13 @@
-import { TscoQrApp } from "@/components/tsco-qr-app";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function HomePage() {
-  return <TscoQrApp />;
+  return <main />;
 }

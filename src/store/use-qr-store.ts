@@ -98,7 +98,16 @@ export const useQrStore = create<QrState>((set) => ({
   exportSize: 1024,
   regenerateNonce: 0,
 
-  setLocale: (locale) => set({ locale }),
+  setLocale: (locale) => {
+    if (typeof window !== "undefined") {
+      try {
+        window.localStorage.setItem("tsco_qr_locale", locale);
+      } catch {
+        // Ignore storage errors in private mode
+      }
+    }
+    set({ locale });
+  },
   setActiveTab: (activeTab) => set({ activeTab }),
   setUrl: (patch) => set((state) => ({ url: { ...state.url, ...patch } })),
   setText: (patch) => set((state) => ({ text: { ...state.text, ...patch } })),
